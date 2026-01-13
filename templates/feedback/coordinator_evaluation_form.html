@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Evaluate Coordinator</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="{{ form.coordinator.id_for_label }}" class="form-label">Coordinator</label>
+                    {{ form.coordinator }}
+                    {% if form.coordinator.errors %}
+                    <div class="text-danger">{{ form.coordinator.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.event.id_for_label }}" class="form-label">Event (Optional)</label>
+                    {{ form.event }}
+                    {% if form.event.errors %}
+                    <div class="text-danger">{{ form.event.errors }}</div>
+                    {% endif %}
+                    <small class="form-text text-muted">Select an event if this evaluation is event-specific.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.rating.id_for_label }}" class="form-label">Rating</label>
+                    {{ form.rating }}
+                    {% if form.rating.errors %}
+                    <div class="text-danger">{{ form.rating.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.comments.id_for_label }}" class="form-label">Comments</label>
+                    {{ form.comments }}
+                    {% if form.comments.errors %}
+                    <div class="text-danger">{{ form.comments.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'feedback:coordinator_evaluation_list' %}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Submit Evaluation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    select,
+    textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #ced4da;
+        border-radius: 0.25rem;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,103 @@
+TemplateSyntaxError at /volunteers/training/
+Invalid filter: 'divide'
+Request Method:	GET
+Request URL:	http://eab5ed3a-9a12-440a-87f9-c4a2434c52be-00-3bms69u1xeigx.picard.replit.dev/volunteers/training/
+Django Version:	5.2.10
+Exception Type:	TemplateSyntaxError
+Exception Value:	
+Invalid filter: 'divide'
+Exception Location:	/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/template/base.py, line 616, in find_filter
+Raised during:	volunteers.training_views.training_dashboard
+Python Executable:	/home/runner/workspace/.pythonlibs/bin/python
+Python Version:	3.11.13
+Python Path:	
+['/home/runner/workspace',
+ '/nix/store/zz7i75jb78idaz0rb1y1i4rzdyxq28vf-sitecustomize/lib/python/site-packages',
+ '/nix/store/yaps09f01jp3fd1405qlr0qz6haf6z03-python3.11-pip-25.0.1/lib/python3.11/site-packages',
+ '/nix/store/7d088dip86hlzri9sk0h78b63yfmx0a0-python3-3.11.13/lib/python311.zip',
+ '/nix/store/7d088dip86hlzri9sk0h78b63yfmx0a0-python3-3.11.13/lib/python3.11',
+ '/nix/store/7d088dip86hlzri9sk0h78b63yfmx0a0-python3-3.11.13/lib/python3.11/lib-dynload',
+ '/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages',
+ '/nix/store/7d088dip86hlzri9sk0h78b63yfmx0a0-python3-3.11.13/lib/python3.11/site-packages',
+ '/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages',
+ '/nix/store/y0iwy8ma2m45pr23bw4r7lyz69v2b6wf-python3.11-setuptools-80.7.1/lib/python3.11/site-packages']
+Server time:	Mon, 12 Jan 2026 11:24:23 +0000
+Error during template rendering
+In template /home/runner/workspace/templates/volunteers/training_dashboard.html, error at line 33
+
+Invalid filter: 'divide'
+23	        <div class="bg-blue-600 px-6 py-4">
+24	            <h2 class="text-2xl font-bold text-white">Training Dashboard</h2>
+25	            <p class="text-blue-100">Welcome, {{ user.get_full_name }}. Complete the materials below to receive your volunteer certificate.</p>
+26	        </div>
+27	
+28	        <div class="p-6">
+29	            <div class="mb-8">
+30	                <h3 class="text-lg font-semibold text-gray-800 mb-4">Training Progress</h3>
+31	                <div class="w-full bg-gray-200 rounded-full h-4">
+32	                    {% with completed=completed_ids|length total=materials|length %}
+33	                    <div class="bg-green-500 h-4 rounded-full" style="width: {% if total > 0 %}{{ completed|add:0|divide:total|multiply:100 }}{% else %}0{% endif %}%"></div>
+34	                    {% endwith %}
+35	                </div>
+36	            </div>
+37	
+38	            <div class="space-y-6">
+39	                {% for material in materials %}
+40	                <div class="border rounded-lg p-4 flex justify-between items-center {% if material.id in completed_ids %}bg-green-50 border-green-200{% endif %}">
+41	                    <div>
+42	                        <h4 class="font-bold text-gray-900">{{ material.title }}</h4>
+43	                        <p class="text-gray-600 text-sm">{{ material.description }}</p>
+Traceback Switch to copy-and-paste view
+/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/core/handlers/exception.py, line 55, in inner
+                response = get_response(request)
+                               ^^^^^^^^^^^^^^^^^^^^^ …
+Local vars
+/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/core/handlers/base.py, line 197, in _get_response
+                response = wrapped_callback(request, *callback_args, **callback_kwargs)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ …
+Local vars
+/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/contrib/auth/decorators.py, line 59, in _view_wrapper
+                    return view_func(request, *args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ …
+Local vars
+/home/runner/workspace/volunteers/training_views.py, line 22, in training_dashboard
+    return render(request, 'volunteers/training_dashboard.html', {
+                …
+Local vars
+/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/shortcuts.py, line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ …
+Local vars
+/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/template/loader.py, line 61, in render_to_string
+        template = get_template(template_name, using=using)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ …
+Local vars
+/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/template/loader.py, line 15, in get_template
+            return engine.get_template(template_name)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ …
+Local vars
+/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/template/backends/django.py, line 79, in get_template
+            return Template(self.engine.get_template(template_name), self)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ …
+Local vars
+/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/template/engine.py, line 177, in get_template
+        template, origin = self.find_template(template_name)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ …
+Local vars
+/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/template/engine.py, line 159, in find_template
+                template = loader.get_template(name, skip=skip)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ …
+Local vars
+/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/template/loaders/cached.py, line 57, in get_template
+            template = super().get_template(template_name, skip)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ …
+Local vars
+/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/template/loaders/base.py, line 28, in get_template
+                return Template(
+                            …
+Local vars
+/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/django/template/base.py, line 155, in __init__
+        self.nodelist = self.compile_nodelist()
+                             ^^^^^^^^^^^^^^^^^^^^^^^ …
+Local vars
+/home/runner/workspace/.pythonlibs/lib/python3.1

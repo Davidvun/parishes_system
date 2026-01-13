@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-8">
+    <h2 class="text-3xl font-bold mb-2">Reports & Analytics</h2>
+    <p class="text-gray-600">Volunteer participation and ministry performance metrics</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-blue-500 text-white p-6 rounded-lg shadow">
+        <h3 class="text-lg font-semibold mb-2">Total Volunteers</h3>
+        <p class="text-4xl font-bold">{{ total_volunteers }}</p>
+        <p class="text-sm mt-2">Active: {{ active_volunteers }} | Inactive: {{ inactive_volunteers }}</p>
+    </div>
+
+    <div class="bg-green-500 text-white p-6 rounded-lg shadow">
+        <h3 class="text-lg font-semibold mb-2">Ministries</h3>
+        <p class="text-4xl font-bold">{{ total_ministries }}</p>
+        <p class="text-sm mt-2">Active ministries</p>
+    </div>
+
+    <div class="bg-purple-500 text-white p-6 rounded-lg shadow">
+        <h3 class="text-lg font-semibold mb-2">Events</h3>
+        <p class="text-4xl font-bold">{{ total_events }}</p>
+        <p class="text-sm mt-2">Scheduled events</p>
+    </div>
+
+    <div class="bg-orange-500 text-white p-6 rounded-lg shadow">
+        <h3 class="text-lg font-semibold mb-2">Attendance Records</h3>
+        <p class="text-4xl font-bold">{{ total_attendance }}</p>
+        <p class="text-sm mt-2">Total logged</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    <div class="bg-white shadow rounded-lg p-6">
+        <h3 class="text-xl font-bold mb-4">Volunteer Demographics</h3>
+        <div class="space-y-3">
+            {% for stat in gender_stats %}
+            <div class="flex justify-between items-center">
+                <span class="text-gray-700">{{ stat.gender|default:"Unknown" }}</span>
+                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full font-semibold">{{ stat.count }}</span>
+            </div>
+            {% empty %}
+            <p class="text-gray-500">No data available</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="bg-white shadow rounded-lg p-6">
+        <h3 class="text-xl font-bold mb-4">Events Report</h3>
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Event
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Volunteers</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for event in all_events %}
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-medium text-gray-900">{{ event.title }}</div>
+                            <div class="text-sm text-gray-500">{{ event.ministry.name }}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">{{ event.start_datetime|date:"M d, Y" }}</div>
+                            <div class="text-sm text-gray-500">{{ event.start_datetime|date:"g:i A" }}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span
+                                class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                {{ event.assigned_volunteers.count }} Assigned
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <a href="{% url 'reports:event_pdf_report' event.pk %}"
+                                class="text-indigo-600 hover:text-indigo-900 bg-indigo-100 hover:bg-indigo-200 px-3 py-1 rounded transition duration-150 ease-in-out">
+                                Download Report
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-6 py-4 text-center text-gray-500">No events found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white shadow rounded-lg p-6">
+    <h3 class="text-xl font-bold mb-4">Quick Stats</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="text-center p-4 bg-gray-50 rounded">
+            <p class="text-3xl font-bold text-green-600">{{ active_volunteers }}</p>
+            <p class="text-sm text-gray-600 mt-1">Active Volunteers</p>
+        </div>
+        <div class="text-center p-4 bg-gray-50 rounded">
+            <p class="text-3xl font-bold text-red-600">{{ inactive_volunteers }}</p>
+            <p class="text-sm text-gray-600 mt-1">Inactive Volunteers</p>
+        </div>
+        <div class="text-center p-4 bg-gray-50 rounded">
+            <p class="text-3xl font-bold text-blue-600">{{ total_attendance }}</p>
+            <p class="text-sm text-gray-600 mt-1">Total Attendance</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
